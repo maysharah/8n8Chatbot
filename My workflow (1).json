@@ -1,0 +1,112 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "b6ec3f4f-342f-46a9-89b9-9016d2195690",
+      "name": "When chat message received",
+      "webhookId": "eed2ab92-12d3-4154-8d5d-478db462307f"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "e9003485-10ab-4940-b3e5-832c39d7cf09",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        80,
+        91.703125
+      ],
+      "id": "5b61b2ee-b925-400f-a473-03cf4b25cb5c",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Tv0jBgclFfxE7cLF",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        224,
+        91.703125
+      ],
+      "id": "b58c1544-0db4-453b-96d0-dd5bd7f061be",
+      "name": "Simple Memory",
+      "notes": "Kamu adalah asisten ahli SEO dan Digital Marketing.\nJawab dengan bahasa sederhana.\nBerikan contoh jika perlu.\nMaksimal 150 kata."
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "d0d458cf-48dc-4c1c-9769-cfb6f2f7c102",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "00f723793acb5b50b06b407e3ca2cf068ada2480f224e7ddc9f220de33496d78"
+  },
+  "id": "f5wnBTqtfJPz2W9d",
+  "tags": []
+}
